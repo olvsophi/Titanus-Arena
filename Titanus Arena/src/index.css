@@ -188,17 +188,21 @@ a {
   }
 }
 
+.banner {
+  display: flex;
+}
+
 .texto-banner {
-  padding: 100px 110px 90px;
+  padding: 70px  0 100px 40px;
 }
 
 .texto-banner h1 {
   font-family: var(--fonte-titulo);
   font-weight: 400;
-  font-size: clamp(5rem, 13vw, 11rem);
+  font-size: 10rem;
   line-height: 0.95;
   text-transform: uppercase;
-  margin: 16px 0 40px;
+  margin: 16px 0;
 }
 
 .texto-banner h1 em {
@@ -213,33 +217,30 @@ a {
   margin-bottom: 36px;
 }
 
-/* ================= Luvas (hover: se batem) ================= */
 .luvas {
-  --w: clamp(150px, 17vw, 270px);   /* tamanho de cada luva */
+  --w: clamp(150px, 17vw, 270px);
   position: relative;
   display: flex;
   align-items: center;
-  gap: calc(var(--w) * -0.4);       /* as imagens têm margem transparente: gap negativo aproxima as luvas */
+  gap: calc(var(--w) * -0.66);
   flex-shrink: 0;
   padding: 40px;
   cursor: pointer;
 }
 
 .luva {
-  --x: 0px;
   width: var(--w);
   height: auto;
-  display: block;
   flex-shrink: 0;
   transform: translateX(var(--x));
   transition: transform 0.35s cubic-bezier(0.5, -0.4, 0.7, 1.4);
   user-select: none;
   -webkit-user-drag: none;
+  margin: 0 20px;
 }
 
-/* azul à esquerda anda para a direita; vermelha à direita anda para a esquerda */
-.luvas:hover .luva-azul     { --x: calc(var(--w) * 0.14); }
-.luvas:hover .luva-vermelha { --x: calc(var(--w) * -0.14); }
+.luvas:hover .luva-azul     { --x: calc(var(--w) * 0.2); }
+.luvas:hover .luva-vermelha { --x: calc(var(--w) * -0.2); }
 
 /* clarão do impacto no meio */
 .luvas::after {
@@ -251,14 +252,13 @@ a {
   height: 180px;
   margin: -90px 0 0 -90px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(0, 132, 255, 0.55), transparent 65%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.781), transparent 65%);
   opacity: 0;
   transform: scale(0.3);
   pointer-events: none;
 }
 .luvas:hover::after { animation: impacto 0.5s ease-out 0.3s; }
 
-/* tremida ao bater */
 .luvas:hover { animation: tremer 0.3s ease-in-out 0.3s; }
 
 @keyframes impacto {

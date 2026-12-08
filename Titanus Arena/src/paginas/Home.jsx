@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom"
 import { Header } from "../componentes/Header"
 import { Footer } from "../componentes/Footer"
 import luvaVermelha from "../assets/imagens/luva-vermelha.png"
@@ -16,25 +15,26 @@ export default function Home() {
     <>
       <Header />
       <main>
-        <section className="texto-banner">
-          <span className="eyebrow">Academia de lutas</span>
-          <h1>
-            Entre no <br />
-            <em>mundo das lutas</em>
-          </h1>
-          <p className="texto-home">
-            Boxe, Muay Thai, Jiu-Jitsu e MMA com treinadores campeões. Do
-            iniciante ao profissional.
-          </p>
-        </section>
-        
-        <section>
-          <div className="luvas">
-            <img className="luva luva-azul" src={luvaAzul} alt="Luva de boxe azul" />
-            <img className="luva luva-vermelha" src={luvaVermelha} alt="Luva de boxe vermelha" />
-          </div>
-        </section>
+        <div className="banner">
+          <section className="texto-banner">
+            <span className="eyebrow">Academia de lutas</span>
+            <h1>
+              Entre no <br />
+              <em>mundo das lutas</em>
+            </h1>
+            <p className="texto-home">
+              Boxe, Muay Thai, Jiu-Jitsu e MMA com treinadores campeões. Do
+              iniciante ao profissional.
+            </p>
+          </section>
 
+          <section>
+            <div className="luvas">
+              <img className="luva luva-azul" src={luvaAzul} alt="Luva de boxe azul" />
+              <img className="luva luva-vermelha" src={luvaVermelha} alt="Luva de boxe vermelha" />
+            </div>
+          </section>
+        </div>
         <section className="status">
           {stats.map((s) => (
             <div className="numeros" key={s.rotulo}>
